@@ -20,8 +20,8 @@ def download_argus(destination):
                 subprocess.Popen([str(destination)], creationflags=subprocess.CREATE_NO_WINDOW)
                 return True
         except Exception as e:
-            messagebox.showerror("ZHASK DOWNLOAD FAILED")
-        messagebox.showwarning("ZHASK RETRYING 3S...")
+            print("ZHASK DOWNLOAD FAILED")
+            print("ZHASK RETRYING 3S...")
         time.sleep(3)
 
 
